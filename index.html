@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3중 수익 파이프라인 & AI 워크플로우 — 맞춤형 도출 가이드</title>
+  <meta name="description" content="1인 기업, 소상공인, 전문직, 코치·강사, 중소 B2B 사업자의 수익 구조를 재설계하는 시니어 전략기획 프롬프트 가이드">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ground-primary: #FFFFFF;
+      --ground-secondary: #F9F8F7;
+      --ground-tertiary: #F3F1F0;
+      --ink-primary: #1A1816;
+      --ink-secondary: #5D5953;
+      --ink-tertiary: #8B8580;
+      --accent-primary: #2E5A6E;
+      --accent-light: #E8F0F5;
+      --critical: #C7452A;
+      --critical-light: #FDF3F0;
+      --success: #4D7D6C;
+      --success-light: #F0F5F3;
+      --caution: #B8860B;
+      --caution-light: #FBF5E6;
+      
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --border-thin: 1px;
+      --border-regular: 2px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--ground-primary);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      body { font-size: 15px; }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-xl);
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-lg);
+      margin-top: var(--space-3xl);
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+      margin-bottom: var(--space-md);
+      margin-top: var(--space-xl);
+      color: var(--ink-primary);
+    }
+
+    h4 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: var(--space-md);
+      color: var(--ink-primary);
+    }
+
+    p {
+      margin-bottom: var(--space-md);
+      color: var(--ink-primary);
+      max-width: 65ch;
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .mono {
+      font-family: 'Fira Code', 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    code-ref {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      background-color: var(--accent-light);
+      color: var(--accent-primary);
+      padding: 2px 4px;
+      border-radius: var(--radius-sm);
+      margin-left: 2px;
+      font-weight: 500;
+    }
+
+    /* Containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+    }
+
+    /* Header */
+    header {
+      background-color: var(--ground-primary);
+      border-bottom: var(--border-thin) solid var(--ground-secondary);
+      padding: var(--space-lg) 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    nav {
+      display: flex;
+      gap: var(--space-lg);
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--ground-secondary);
+      padding: var(--space-3xl) var(--space-2xl);
+      text-align: left;
+    }
+
+    .hero h1 {
+      color: var(--ink-primary);
+      max-width: 50ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero .subtitle {
+      font-size: 20px;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      line-height: 1.6;
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: var(--ground-tertiary);
+      color: var(--ink-primary);
+      border: var(--border-thin) solid var(--accent-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-light);
+    }
+
+    .btn-text {
+      background: transparent;
+      color: var(--accent-primary);
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .btn-text:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Content */
+    main {
+      padding: var(--space-3xl) 0;
+    }
+
+    section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    section > .container {
+      position: relative;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--ground-primary);
+      border: var(--border-thin) solid var(--ground-secondary);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .card.highlight {
+      border-left: var(--border-regular) solid var(--accent-primary);
+      background-color: var(--accent-light);
+    }
+
+    .card.warning {
+      border-left: var(--border-regular) solid var(--critical);
+      background-color: var(--critical-light);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--space-lg);
+      font-size: 14px;
+    }
+
+    thead {
+      background-color: var(--ground-tertiary);
+    }
+
+    thead th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: var(--border-regular) solid var(--accent-primary);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thin) solid var(--ground-secondary);
+      color: var(--ink-primary);
+    }
+
+    tbody tr:hover {
+      background-color: var(--accent-light);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--ground-secondary);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin-left: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    li {
+      margin-bottom: var(--space-sm);
+      color: var(--ink-primary);
+    }
+
+    .list-plain {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .list-plain li {
+      padding-left: var(--space-md);
+      position: relative;
+    }
+
+    .list-plain li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-weight: bold;
+    }
+
+    /* Step Section */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .step {
+      background-color: var(--ground-secondary);
+      border: var(--border-thin) solid var(--ground-tertiary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-primary);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+
+    .step h4 {
+      margin-top: 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: none;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .badge-success {
+      background-color: var(--success-light);
+      color: var(--success);
+    }
+
+    .badge-caution {
+      background-color: var(--caution-light);
+      color: var(--caution);
+    }
+
+    .badge-critical {
+      background-color: var(--critical-light);
+      color: var(--critical);
+    }
+
+    /* Pipeline Grid */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .pipeline-box {
+      background-color: var(--ground-secondary);
+      border: var(--border-thin) solid var(--ground-tertiary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+    }
+
+    .pipeline-box h3 {
+      margin-top: 0;
+      color: var(--accent-primary);
+      border-bottom: var(--border-thin) solid var(--accent-light);
+      padding-bottom: var(--space-md);
+    }
+
+    .pipeline-box ul {
+      margin-left: 0;
+      list-style: none;
+    }
+
+    .pipeline-box li {
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      position: relative;
+    }
+
+    .pipeline-box li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-weight: bold;
+    }
+
+    /* Section Helpers */
+    .divider {
+      height: 1px;
+      background-color: var(--ground-secondary);
+      margin: var(--space-3xl) 0;
+    }
+
+    .highlight-box {
+      background-color: var(--accent-light);
+      border-left: var(--border-regular) solid var(--accent-primary);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .highlight-box h3 {
+      margin-top: 0;
+      color: var(--accent-primary);
+    }
+
+    .warning-box {
+      background-color: var(--critical-light);
+      border-left: var(--border-regular) solid var(--critical);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .warning-box h3 {
+      margin-top: 0;
+      color: var(--critical);
+    }
+
+    /* Flow Diagram */
+    .flow-diagram {
+      background-color: var(--ground-secondary);
+      border: var(--border-thin) solid var(--ground-tertiary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .flow-diagram .flow-step {
+      display: inline-block;
+      background-color: var(--ground-primary);
+      border: var(--border-thin) solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-right: var(--space-md);
+      min-width: 150px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .flow-diagram .flow-arrow {
+      display: inline-block;
+      color: var(--accent-primary);
+      margin: 0 var(--space-sm);
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--ground-secondary);
+      border-top: var(--border-thin) solid var(--ground-tertiary);
+      padding: var(--space-2xl) 0;
+      margin-top: var(--space-3xl);
+    }
+
+    footer .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .footer-section h4 {
+      color: var(--ink-primary);
+      margin-top: 0;
+      margin-bottom: var(--space-md);
+    }
+
+    .footer-section ul {
+      list-style: none;
+      margin: 0;
+    }
+
+    .footer-section a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: var(--border-thin) solid var(--ground-tertiary);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      color: var(--ink-secondary);
+      font-size: 12px;
+    }
+
+    /* Utility */
+    .text-center {
+      text-align: center;
+    }
+
+    .text-secondary {
+      color: var(--ink-secondary);
+    }
+
+    .gap-sm { gap: var(--space-sm); }
+    .gap-md { gap: var(--space-md); }
+    .gap-lg { gap: var(--space-lg); }
+
+    .mb-sm { margin-bottom: var(--space-sm); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .mb-xl { margin-bottom: var(--space-xl); }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 20px; }
+
+      .hero {
+        padding: var(--space-2xl) var(--space-md);
+      }
+
+      .container {
+        padding: 0 var(--space-md);
+      }
+
+      table {
+        font-size: 13px;
+      }
+
+      thead th, tbody td {
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">3-Pipeline Designer</div>
+      <nav>
+        <a href="#overview">개요</a>
+        <a href="#framework">프레임워크</a>
+        <a href="#procedure">절차</a>
+        <a href="#output">출력</a>
+        <a href="#resources">자료</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>3중 수익 파이프라인 & AI 워크플로우</h1>
+      <p class="subtitle">1인 기업, 소상공인, 전문직, 코치·강사, 중소 B2B 사업자의 수익 구조를 재설계하고, 90일 안에 실행할 수 있는 AI 워크플로우를 도출합니다.</p>
+      <div class="hero-cta">
+        <a href="#framework" class="btn btn-primary">가이드 시작</a>
+        <a href="#resources" class="btn btn-secondary">다운로드</a>
+      </div>
+      <p class="small text-secondary">시니어 전략기획가의 내부 메모체 — 근거 중심, 실행 중심, 고객 제약 우선</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Overview Section -->
+    <section id="overview">
+      <div class="container">
+        <h2>이 가이드는 무엇인가</h2>
+        
+        <p>이 프롬프트는 1인 기업과 소상공인의 수익 구조를 "어떻게 보일까"를 추측하지 말고, 고객 데이터를 체계적으로 분석해서 다음 네 가지를 도출합니다:</p>
+        
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>고객 진단</h4>
+            <p>현재 수익 구조, 병목, 쓸 수 있는 자산을 매핑합니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>파이프라인 설계</h4>
+            <p>진입형(P1) → 핵심형(P2) → 자산형(P3)의 하나의 흐름을 만듭니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>AI 워크플로우</h4>
+            <p>무엇을, 어떤 순서로, 어떤 도구로, 사람은 어디에 개입하는지 정합니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h4>90일 로드맵</h4>
+            <p>기간별 핵심 과제, 산출물, 담당, 완료 기준을 짭니다.</p>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <h3>핵심 차이</h3>
+          <p><strong>일반 컨설팅:</strong> 좋은 아이디어를 많이 제시합니다.<br>
+          <strong>이 프롬프트:</strong> 이 고객이 90일 안에 실행할 수 있는 구조 하나를 고릅니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Framework Section -->
+    <section id="framework">
+      <div class="container">
+        <h2>3중 수익 파이프라인의 정의</h2>
+        
+        <p>모든 고객이 같은 구조가 아닙니다. 아래는 기본값이고, 현장에서 다시 정의합니다.</p>
+
+        <div class="pipeline-grid">
+          <div class="pipeline-box">
+            <h3>P1 진입형 (Front)</h3>
+            <ul>
+              <li><strong>역할:</strong> 신뢰 확보, 리드 획득, 즉시 현금흐름</li>
+              <li><strong>전형:</strong> 저가 진단, 미니 강의, 템플릿, 체험권</li>
+              <li><strong>기준:</strong> 구매 결정 7일 이내, 가격 저항 낮음</li>
+            </ul>
+          </div>
+
+          <div class="pipeline-box">
+            <h3>P2 핵심형 (Core)</h3>
+            <ul>
+              <li><strong>역할:</strong> 매출의 중심, 고객 문제를 실제로 해결</li>
+              <li><strong>전형:</strong> 1:1·그룹 프로그램, 프로젝트형 서비스</li>
+              <li><strong>기준:</strong> 매출 비중 50% 이상이 목표, 마진 확보</li>
+            </ul>
+          </div>
+
+          <div class="pipeline-box">
+            <h3>P3 자산형 (Recurring)</h3>
+            <ul>
+              <li><strong>역할:</strong> 반복·확장 수익, 대표 시간과 분리</li>
+              <li><strong>전형:</strong> 구독, 멤버십, 리테이너, 디지털 자산</li>
+              <li><strong>기준:</strong> 대표 투입 시간 대비 매출이 가장 높음</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <h3>가장 흔한 실수</h3>
+          <p>세 파이프라인이 따로 논다. P1은 저가 상품만, P2는 1:1 코칭만, P3은 별개 사업으로 운영하는 경우입니다. 이렇게 하면 고객이 P1 → P2로 진행할 이유가 없습니다. <strong>같은 고객이 단계적으로 올라가는 구조</strong>여야 합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Analysis Principles -->
+    <section>
+      <div class="container">
+        <h2>분석 원칙 — 반드시 지킬 것</h2>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>원칙</th>
+              <th>설명</th>
+              <th>위반 사례</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>근거 표기</strong></td>
+              <td>모든 주장 끝에 출처를 붙입니다. <code-ref>[D]</code-ref> 데이터 · <code-ref>[A]</code-ref> 가정 · <code-ref>[B]</code-ref> 벤치마크</td>
+              <td>"전환율은 보통 15%입니다" (근거 없음)</td>
+            </tr>
+            <tr>
+              <td><strong>지어내지 않기</strong></td>
+              <td>입력에 없는 수치를 사실처럼 쓰지 않습니다. 필요하면 범위로 쓰고 <code-ref>[A]</code-ref>로 표시합니다.</td>
+              <td>"월 고객 20명 × 100만원 = 2천만 원" (입력 없는 수치)</td>
+            </tr>
+            <tr>
+              <td><strong>제약 우선</strong></td>
+              <td>대표 가용 시간, 예산, AI 활용 수준을 넘는 제안을 하지 않습니다.</td>
+              <td>대표가 주 10시간인데 "주 20시간 콘텐츠 제작" 제안</td>
+            </tr>
+            <tr>
+              <td><strong>기존 자산 우선</strong></td>
+              <td>새로 만드는 것보다 이미 가진 고객 DB, 콘텐츠를 다시 포장합니다.</td>
+              <td>고객 100명이 있는데 "새로 1000명 리스트 만들기"</td>
+            </tr>
+            <tr>
+              <td><strong>하나의 흐름</strong></td>
+              <td>세 파이프라인은 같은 고객의 상승 경로여야 합니다.</td>
+              <td>각각 다른 고객을 겨냥한 세 사업</td>
+            </tr>
+            <tr>
+              <td><strong>단정과 선택</strong></td>
+              <td>대안을 나열하지 말고 권장안 하나를 고릅니다.</td>
+              <td>"A, B, C 3가지 방법이 있습니다" (선택 미루기)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Procedure Section -->
+    <section id="procedure">
+      <div class="container">
+        <h2>분석 절차 (내부적으로 순서대로 수행)</h2>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>진단</h4>
+            <p>현재 매출을 P1/P2/P3에 매핑. 비어 있는 칸과 과밀한 칸을 찾습니다. 병목 하나를 정의하고, 레버리지 자산 Top 3을 고릅니다.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>파이프라인 설계</h4>
+            <p>각 파이프라인에 대해 상품명, 대상, 약속하는 결과, 형태, 가격, 대표 투입 시간을 정합니다. P1→P2, P2→P3 전환 장치를 명시합니다.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>매출 시뮬레이션</h4>
+            <p>보수/기준/공격 3개 시나리오로 90일, 12개월 매출을 계산. 계산식을 노출하고 목표와 비교합니다.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <h4>AI 워크플로우 설계</h4>
+            <p>파이프라인마다 "리드 확보 → 전환 → 전달 → 유지·업셀" 단계로 나눕니다. 자동화하면 효과가 큰 작업과 도구를 고릅니다.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">5</div>
+            <h4>우선순위와 로드맵</h4>
+            <p>모든 실행 과제를 임팩트(1~5) × 실행 용이성(1~5)으로 점수화. 상위 과제로 90일 로드맵을 짭니다.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">6</div>
+            <h4>자기 검증</h4>
+            <p>출력 전에 대표 가용 시간, 예산, 파이프라인 연결, 근거 표기, AI 활용 수준을 점검합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Input Data Section -->
+    <section>
+      <div class="container">
+        <h2>필수 입력 데이터 (7가지)</h2>
+
+        <div class="card">
+          <h4>[입력 1] 기본 정보</h4>
+          <p>업종 / 사업 형태 / 업력 / 인력 구성 / 지역·온라인 여부</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 2] 현재 매출 구조</h4>
+          <p>상품·서비스별 가격, 월 판매량, 매출 비중, 마진(추정 가능 시)</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 3] 고객 정보</h4>
+          <p>주 고객층, 유입 경로, 재구매율, 객단가, 대표 고객 불만·요청</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 4] 보유 자산</h4>
+          <p>전문성, 콘텐츠, 고객 DB 규모, SNS 채널·팔로워, 파트너, 자격·인증</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 5] 리소스·제약</h4>
+          <p>대표 가용 시간(주당), 투자 가능 예산, 디지털·AI 활용 수준(1~5), 피하고 싶은 것</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 6] 목표</h4>
+          <p>90일 / 12개월 매출 목표, 희망 근무 형태, 우선순위</p>
+        </div>
+
+        <div class="card">
+          <h4>[입력 7] 컨설턴트 메모</h4>
+          <p>현장 인상, 가설, 특이사항, 3중 파이프라인 정의 변경(있으면)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Output Format Section -->
+    <section id="output">
+      <div class="container">
+        <h2>출력 형식 (10가지)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>출력</th>
+              <th>내용</th>
+              <th>핵심</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>①</strong> 한 줄 결론</td>
+              <td>"이 고객은 ○○ 병목 때문에 ○○에 머물러 있다. ○○ 재구성하면 90일 내 ○○ 달성이 가능하다."</td>
+              <td>모든 것을 한 문장에</td>
+            </tr>
+            <tr>
+              <td><strong>②</strong> 진단 요약</td>
+              <td>현재 수익 구조 매핑표 (P1/P2/P3), 핵심 병목, 레버리지 자산 Top 3</td>
+              <td>현황 파악</td>
+            </tr>
+            <tr>
+              <td><strong>③</strong> 3중 수익 파이프라인</td>
+              <td>P1/P2/P3 각각: 상품명, 대상, 약속 결과, 형태, 가격, 대표 투입 시간, 전환 장치, 전환율</td>
+              <td>상승 경로 명확화</td>
+            </tr>
+            <tr>
+              <td><strong>④</strong> 매출 시뮬레이션</td>
+              <td>3개 시나리오(보수/기준/공격) × 90일/12개월 표. 계산식 노출. 목표 대비 차이.</td>
+              <td>현실적 숫자</td>
+            </tr>
+            <tr>
+              <td><strong>⑤</strong> AI 워크플로우</td>
+              <td>파이프라인별 테이블: 단계/작업/트리거/처리/출력/검수/도구/절감 시간. + 핵심 프롬프트 2~3개.</td>
+              <td>바로 쓸 수 있는 형태</td>
+            </tr>
+            <tr>
+              <td><strong>⑥</strong> 90일 로드맵</td>
+              <td>기간별(0-30/31-60/61-90) 핵심 과제, 산출물, 담당, 완료 기준</td>
+              <td>주간 단위 실행</td>
+            </tr>
+            <tr>
+              <td><strong>⑦</strong> KPI 대시보드</td>
+              <td>파이프라인별 선행지표 2개, 후행지표 1개, 측정 주기</td>
+              <td>진행 상황 추적</td>
+            </tr>
+            <tr>
+              <td><strong>⑧</strong> 리스크 대응</td>
+              <td>상위 3개 리스크(실행/시장/운영)와 조기 경보 신호, 대응책</td>
+              <td>예방적 대비</td>
+            </tr>
+            <tr>
+              <td><strong>⑨</strong> 추가 확인 질문</td>
+              <td>분석 정확도를 가장 크게 높일 질문 순으로 최대 5개</td>
+              <td>데이터 갭 채우기</td>
+            </tr>
+            <tr>
+              <td><strong>⑩</strong> 컨설턴트 전용 노트</td>
+              <td>고객 미팅 메시지, 반발 지점, 가장 불확실한 가정</td>
+              <td>현장 대비</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Resources Section -->
+    <section id="resources">
+      <div class="container">
+        <h2>리소스 & 다운로드</h2>
+
+        <div class="pipeline-grid">
+          <div class="card">
+            <h4>프롬프트 텍스트</h4>
+            <p>전체 프롬프트를 복사해서 Claude, ChatGPT, Gemini에 붙여넣을 수 있습니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/prompt.md" class="btn btn-primary" target="_blank">GitHub에서 보기</a>
+          </div>
+
+          <div class="card">
+            <h4>고객 사전 진단 템플릿</h4>
+            <p>입력 7가지를 체계적으로 수집할 수 있는 템플릿입니다. 미팅 전에 고객이 작성하도록 보냅니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/templates/client-intake-form.md" class="btn btn-primary" target="_blank">템플릿 열기</a>
+          </div>
+
+          <div class="card">
+            <h4>AI 분석 결과 템플릿</h4>
+            <p>프롬프트가 출력할 10가지 항목을 마크다운으로 미리 준비한 템플릿입니다. 복사해서 바로 쓸 수 있습니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/templates/analysis-output.md" class="btn btn-primary" target="_blank">템플릿 열기</a>
+          </div>
+
+          <div class="card">
+            <h4>90일 로드맵 엑셀</h4>
+            <p>로드맵을 주간 단위로 세밀하게 관리할 수 있는 엑셀 파일입니다. 가넷 차트로 시각화됩니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/templates/90day-roadmap.xlsx" class="btn btn-primary" target="_blank">다운로드</a>
+          </div>
+
+          <div class="card">
+            <h4>파이프라인 매핑 시트</h4>
+            <p>현재 매출을 P1/P2/P3에 매핑하는 작업을 시각적으로 할 수 있는 그래픽 템플릿입니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/templates/pipeline-mapping.pdf" class="btn btn-primary" target="_blank">다운로드</a>
+          </div>
+
+          <div class="card">
+            <h4>AI 워크플로우 카탈로그</h4>
+            <p>8가지 비즈니스 타입별 추천 AI 워크플로우 사례 모음입니다. 참고하면서 맞춤 설계할 수 있습니다.</p>
+            <a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/resources/ai-workflow-catalog.md" class="btn btn-primary" target="_blank">카탈로그 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- How to Use Section -->
+    <section>
+      <div class="container">
+        <h2>사용 방법</h2>
+
+        <h3>Step 1. 고객 데이터 수집</h3>
+        <p>템플릿을 고객에게 보내서 [입력 1~7]을 받습니다. 미팅 1주일 전에 보내야 충분한 답변을 받을 수 있습니다.</p>
+
+        <h3>Step 2. 프롬프트 준비</h3>
+        <p>전체 프롬프트 텍스트를 복사합니다. 맨 아래 "여기에 고객 사전 진단 데이터 붙여넣기" 부분에 고객 입력을 붙여넣습니다.</p>
+
+        <h3>Step 3. AI에서 분석 실행</h3>
+        <p>Claude 같은 LLM에 프롬프트를 보냅니다. 토큰 한계가 있으면 여러 번 나눠서 실행할 수 있습니다.</p>
+
+        <h3>Step 4. 결과 검증</h3>
+        <p>AI가 출력한 10가지 항목을 아래 체크리스트로 검증합니다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>검증 항목</th>
+              <th>확인</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>대표 가용 시간 합계가 [입력 5]를 넘지 않는가?</td>
+              <td><span class="badge badge-success">체크</span></td>
+            </tr>
+            <tr>
+              <td>초기 투자 합계가 예산 안에 있는가?</td>
+              <td><span class="badge badge-success">체크</span></td>
+            </tr>
+            <tr>
+              <td>세 파이프라인이 같은 고객의 상승 경로로 이어지는가?</td>
+              <td><span class="badge badge-success">체크</span></td>
+            </tr>
+            <tr>
+              <td>모든 수치에 [D]/[A]/[B] 표기가 있는가?</td>
+              <td><span class="badge badge-success">체크</span></td>
+            </tr>
+            <tr>
+              <td>고객의 AI 활용 수준으로 실제 운영할 수 있는가?</td>
+              <td><span class="badge badge-success">체크</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Step 5. 고객 미팅 & 조정</h3>
+        <p>결과를 고객과 함께 검토합니다. 고객이 "이 가정이 틀렸다" "이 숫자가 아니다"라고 지적하면 그 부분을 수정해서 재실행합니다. 한 두 번의 반복은 정상입니다.</p>
+
+        <h3>Step 6. 로드맵 착수</h3>
+        <p>양쪽이 동의하면 90일 로드맵으로 첫 주를 시작합니다.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FAQ Section -->
+    <section>
+      <div class="container">
+        <h2>자주 묻는 질문</h2>
+
+        <div class="card">
+          <h4>Q. 이 프롬프트는 무료인가요?</h4>
+          <p>네. 이 프롬프트는 오픈소스입니다. 자유롭게 사용, 수정, 배포할 수 있습니다. (MIT License)</p>
+        </div>
+
+        <div class="card">
+          <h4>Q. 어떤 AI 모델을 써야 하나요?</h4>
+          <p>Claude 3 Opus 이상을 권장합니다. GPT-4, Gemini Advanced도 충분합니다. 프롬프트는 모델별 특성에 맞게 조정 가능합니다.</p>
+        </div>
+
+        <div class="card">
+          <h4>Q. 토큰이 부족하면 어떻게 하나요?</h4>
+          <p>프롬프트를 2~3개 부분으로 나눠서 실행할 수 있습니다. 예: (1) 진단, (2) 파이프라인 설계, (3) 워크플로우 & 로드맵.</p>
+        </div>
+
+        <div class="card">
+          <h4>Q. 이미 있는 사업에 적용할 수 있나요?</h4>
+          <p>네. 사실 이미 있는 사업에 더 효과적입니다. 현재 고객 DB, 콘텐츠, 전문성을 다시 포장하는 방식이기 때문입니다.</p>
+        </div>
+
+        <div class="card">
+          <h4>Q. 의료, 법무 같은 규제 업종도 되나요?</h4>
+          <p>네. 다만 가격 책정, 광고, 자격 요건은 현지 법규를 따라야 합니다. 프롬프트는 "전문가 확인 필요"로 표시합니다.</p>
+        </div>
+
+        <div class="card">
+          <h4>Q. 얼마나 자주 다시 분석하면 좋나요?</h4>
+          <p>처음 90일은 월 1회. 그 이후는 분기별 또는 목표 미달 시 재분석을 권장합니다.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-section">
+        <h4>이 프로젝트</h4>
+        <ul>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web" target="_blank">GitHub 저장소</a></li>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web/issues" target="_blank">이슈 & 제안</a></li>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/LICENSE" target="_blank">라이선스 (MIT)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>리소스</h4>
+        <ul>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web/blob/main/DESIGN.md" target="_blank">디자인 시스템</a></li>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web/tree/main/templates" target="_blank">템플릿</a></li>
+          <li><a href="https://github.com/syseo0107/revenue-pipeline-designer-web/tree/main/resources" target="_blank">카탈로그</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>관련 스킬</h4>
+        <ul>
+          <li><a href="#" target="_blank">revenue-pipeline-designer (Skill)</a></li>
+          <li><a href="#" target="_blank">UI 메뉴판</a></li>
+          <li><a href="#" target="_blank">CSS 증상 사전</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Revenue Pipeline Designer. MIT License로 공개됩니다. 더 나은 실행을 위해 만들어졌습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
