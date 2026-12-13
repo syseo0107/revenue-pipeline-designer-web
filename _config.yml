@@ -1,0 +1,25 @@
+# GitHub Pages Configuration
+theme: jekyll-theme-slate
+title: "3중 수익 파이프라인 & AI 워크플로우"
+description: "1인 기업, 소상공인, 전문직, 코치·강사, 중소 B2B 사업자의 수익 구조 재설계 프롬프트"
+url: "https://syseo0107.github.io/revenue-pipeline-designer-web"
+
+# Jekyll Settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:title/
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Exclude from Jekyll
+exclude:
+  - .github
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore
+  - LICENSE
